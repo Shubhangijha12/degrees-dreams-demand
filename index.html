@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Degrees, Dreams and Demand – International Students in Australia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+
+<!-- ─── STICKY NAV ─── -->
+<nav class="site-nav" aria-label="Story sections">
+  <div class="nav-inner">
+    <span class="nav-brand">Degrees, Dreams &amp; Demand</span>
+    <a href="#s01" class="nav-link"><span class="nav-num">01</span> Where from?</a>
+    <a href="#s02" class="nav-link"><span class="nav-num">02</span> What they study</a>
+    <a href="#s03" class="nav-link"><span class="nav-num">03</span> After graduation</a>
+    <a href="#s04" class="nav-link"><span class="nav-num">04</span> Labour demand</a>
+    <a href="#s05" class="nav-link"><span class="nav-num">05</span> Alignment</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <p class="kicker">FIT2179 Data Visualisation 2 · Monash University · 2026</p>
+  <h1>Degrees, Dreams<br><span>and Demand</span></h1>
+  <p class="hero-subtitle">A visual story about Australia's international-student pipeline — where they come from, what they study, and how graduate outcomes align with labour-market demand.</p>
+  <div class="stat-grid">
+    <div><strong>587k+</strong><span>international students enrolled (YTD Feb 2026)</span></div>
+    <div><strong>147,795</strong><span>Chinese students — the single largest source</span></div>
+    <div><strong>36%</strong><span>of occupations in shortage at 2023 peak</span></div>
+    <div><strong>Derived</strong><span>alignment score combining prep, employment &amp; salary</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECTION 01 — WHERE DO STUDENTS COME FROM?               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="story-section" id="s01" data-section="01">
+  <div class="section-header">
+    <h2>Where do students come from?</h2>
+  </div>
+  <p class="section-intro">The story starts with geography. Australia draws international students from every continent, but the pipeline is anything but uniform — a handful of Asian nations supply the overwhelming majority of enrolments.</p>
+
+  <!-- Map – full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Asia anchors the student pipeline.</h3>
+        <p>An Equal Earth projection choropleth maps enrolment intensity by country of origin (darker = more students). Point labels identify the top five source markets. Hover any country for exact figures.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/01_choropleth_source_map.vl.json"></div>
+    </div>
+    <p class="insight">Australia's student pipeline is global, but the strongest concentration is in Asia. <em>China (147,795), India (100,989) and Nepal (56,016)</em> dominate the intake profile — together they account for more than half of all international enrolments.</p>
+  </article>
+
+  <!-- Pareto — full width vertical bar chart -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>A few countries dominate the pipeline.</h3>
+        <p>A vertical Pareto chart shows each country's student count as bars (left axis, coloured by region) with a cumulative share line (right axis, amber). The steep early rise shows how quickly a small group of countries accumulates the majority share.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/02_top_source_pareto.vl.json"></div>
+    </div>
+    <p class="insight">The top 5 countries account for roughly <em>80% of the top-15 market</em>. The cumulative line rises sharply then flattens — a classic Pareto concentration pattern.</p>
+  </article>
+
+  <!-- Stacked bar — full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Most students are continuing, not new.</h3>
+        <p>Stacked horizontal bars split each source country into continuing (teal) and new (amber) students, ranked by total enrolment. The composition reveals where pipeline stability depends on retention versus fresh recruitment.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/03_new_continuing_stack.vl.json"></div>
+    </div>
+    <p class="insight">Large source markets are <em>sustained overwhelmingly by continuing students</em>. China's new intake is under 10% of its total — meaning any policy shock hits the existing cohort first.</p>
+  </article>
+
+  <!-- Arrivals context -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>The broader travel context has strongly recovered.</h3>
+        <p>A line chart traces three key arrival categories from 2019 to 2026 — Total, Short-term visitor, and Permanent. All three categories show recovery to or above pre-2020 levels. Legend in the upper-left identifies each line.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/04_arrivals_context_lines.vl.json"></div>
+    </div>
+    <p class="insight">Total arrivals in 2026 exceeded pre-pandemic 2019 levels. <em>Short-term resident returns and short-term visitor arrivals</em> are the largest flows — providing the enabling context for student mobility.</p>
+  </article>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECTION 02 — WHAT DO INTERNATIONAL STUDENTS STUDY?      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="story-section" id="s02" data-section="02">
+  <div class="section-header">
+    <h2>What do international students study?</h2>
+  </div>
+  <p class="section-intro">Enrolment is not monolithic. International students sit across five distinct education sectors — each with different credentials, costs and career pathways — and the sector mix has shifted considerably over twenty years.</p>
+
+  <!-- Stacked area – full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Higher Education and VET dominate the system.</h3>
+        <p>A stacked area chart traces enrolment across all five sectors from 2005 to 2026. The pandemic dip (2020–22) and post-recovery surge are clearly visible.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/05_sector_area.vl.json"></div>
+    </div>
+    <p class="insight">Higher Education is the largest sector by far — but <em>VET's resurgence</em> since 2022 has been striking. ELICOS (English Language) surged in 2023–24 before moderating, reflecting a burst of post-border-reopening demand.</p>
+  </article>
+
+  <!-- Heatmap + Donut (2:1 asymmetric) -->
+  <div class="chart-row-wide">
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>Some pathways rebounded faster than others.</h3>
+        <p>A heatmap indexes each sector to 2021=100, making smaller pathways visible alongside Higher Education. Higher Ed. is abbreviated in the label to prevent clipping. Darker cells = faster growth; values are overlaid directly.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/06_sector_heatmap.vl.json"></div>
+      <p class="insight"><em>ELICOS reached 345 index points</em> by 2024 — more than three times its 2021 level — before cooling. Non-award also saw outsized growth. Higher Education and VET show steadier, sustained recovery.</p>
+    </article>
+
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>The 2026 sector share is highly unequal.</h3>
+        <p>A donut chart shows the year-to-date February 2026 enrolment structure at a glance. Labels show each segment's share percentage.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/07_sector_donut.vl.json"></div>
+      <p class="insight"><em>Higher Education (62.6%) and VET (27.9%)</em> together account for nine-tenths of all international enrolments. Schools, ELICOS and Non-award collectively make up under 10%.</p>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECTION 03 — WHAT HAPPENS AFTER GRADUATION?             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="story-section" id="s03" data-section="03">
+  <div class="section-header">
+    <h2>What happens after graduation?</h2>
+  </div>
+  <p class="section-intro">Graduate outcomes reveal that employment rate, salary and skills alignment do not move together. Some fields deliver full-time work reliably; others produce graduates who are employed but under-utilised.</p>
+
+  <!-- Lollipop – full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Employment outcomes vary sharply by field.</h3>
+        <p>A lollipop chart ranks 12 study areas by full-time employment rate. Stems extend from 0% so the full proportional difference between fields is visible. Value labels appear at each dot for precise reading.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/08_graduate_lollipop.vl.json"></div>
+    </div>
+    <p class="insight"><em>Rehabilitation (94.9%), Pharmacy (91.4%) and Medicine (90.4%)</em> lead the rankings. Creative arts (48.4%) and Communications (58.3%) sit at the bottom — fields where casual and freelance work are common.</p>
+  </article>
+
+  <!-- Bubble + Dumbbell -->
+  <div class="chart-row">
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>High employment does not always mean high salary.</h3>
+        <p>A four-variable bubble chart plots employment vs salary, sized by skills under-use and coloured by course preparation. Key outlier fields are labelled directly; hover any bubble for full data.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/09_salary_employment_bubble.vl.json"></div>
+      <p class="insight">Medicine earns more; Rehabilitation employs more fully. <em>Psychology and Creative Arts</em> show alarming skills under-use despite moderate employment — graduates are working but not in their field.</p>
+    </article>
+
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>Full-time and overall employment tell different stories.</h3>
+        <p>A dumbbell chart compares full-time and overall employment for 8 fields. The coloured legend at the top identifies each dot type; wide horizontal gaps reveal where part-time and casual work dominate.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/10_grad_dumbbell.vl.json"></div>
+      <p class="insight"><em>Creative arts</em> shows the widest gap (48% full-time vs 79% overall) — most graduates are employed, but rarely in stable full-time roles. Communications follows a similar pattern.</p>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECTION 04 — WHERE IS LABOUR DEMAND STRONGEST?          -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="story-section" id="s04" data-section="04">
+  <div class="section-header">
+    <h2>Where is labour demand strongest?</h2>
+  </div>
+  <p class="section-intro">Graduate outcomes only describe supply. The demand side — skill shortages, occupation scale, and geographic concentration — tells us where the system is actually under pressure.</p>
+
+  <!-- Shortage area – full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Skill shortages rose sharply, then eased slightly.</h3>
+        <p>An area-line chart shows the share of assessed occupations in shortage from 2021 to 2025. The area baseline is anchored at 15% (the lowest year) so height directly encodes the increase. Annual values are labelled on each point.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/11_shortage_area.vl.json"></div>
+    </div>
+    <p class="insight">Shortage pressure peaked at <em>36.2% of occupations in 2023</em>, up from 21.6% in 2021. By 2025 it had eased to 28.7% — still well above pre-tightening levels. The labour market remains structurally tight.</p>
+  </article>
+
+  <!-- Tile matrix + Occupations lollipop -->
+  <div class="chart-row">
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>Persistent shortages cluster in two worker groups.</h3>
+        <p>A waffle/tile matrix encodes persistent shortage concentration across occupation groups. Each filled tile ≈ 5% of total persistent shortages. Share percentages are annotated at the right edge of each row.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/12_persistent_tile_matrix.vl.json"></div>
+      <p class="insight"><em>Technicians &amp; Trades Workers (51%)</em> and Professionals (37%) together account for 88% of all persistent shortages — a structural pattern that study-to-career alignment must address.</p>
+    </article>
+
+    <article class="chart-card">
+      <div class="chart-text">
+        <h3>Large occupations are not always shortage fields.</h3>
+        <p>A lollipop chart ranks the 15 largest occupations by April 2026 employment estimate. Scale and shortage intensity are related — but not the same.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/13_top_occupations_lollipop.vl.json"></div>
+      <p class="insight"><em>Sales Assistants, Registered Nurses and Aged Carers</em> lead by employment scale. Nursing is also a persistent shortage occupation — a rare case where scale and shortage align directly.</p>
+    </article>
+  </div>
+
+  <!-- State bar – full width -->
+  <article class="chart-card">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>The biggest labour markets are geographically concentrated.</h3>
+        <p>A ranked bar chart shows April 2026 employment by state and territory. Text labels show employment in millions for quick reading.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/14_state_rank.vl.json"></div>
+    </div>
+    <p class="insight"><em>NSW (4.5M), Victoria (3.8M) and Queensland (3.0M)</em> together hold more than 74% of Australian employment. A graduate's choice of where to settle matters enormously — particularly for fields with geographically uneven demand like nursing or teaching.</p>
+  </article>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECTION 05 — DO STUDY CHOICES MATCH WORKFORCE DEMAND?   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="story-section final-section" id="s05" data-section="05">
+  <div class="section-header">
+    <h2>Do study choices match workforce demand?</h2>
+  </div>
+  <p class="section-intro">The final visualisation combines the supply and demand sides. A derived alignment score integrates course preparation, full-time employment, median salary and skills utilisation into a single proxy — placing every study area in one of four strategic quadrants.</p>
+
+  <!-- Alignment matrix – hero treatment -->
+  <article class="chart-card hero-chart">
+    <div class="chart-full">
+      <div class="chart-text">
+        <h3>Student–Labour Market Alignment: Preparation vs Employment Gap</h3>
+        <p>A connected dot plot shows each study area's course preparation score (light dot) alongside its full-time employment rate (coloured dot), sorted by employment outcome. The horizontal rule between the two dots encodes the gap: <em>teal</em> means employment exceeds preparation (hidden strength), <em>amber</em> means preparation exceeds employment (over-prepared, under-employed). Hover any dot for exact values.</p>
+      </div>
+      <div class="chart-wrap" data-spec="specs/15_alignment_matrix.vl.json"></div>
+    </div>
+    <div class="insight-box dark">
+      <h4>How to read this chart</h4>
+      <ul>
+        <li><strong>Upper-right (Strong alignment):</strong> Medicine, Nursing, Rehabilitation and Teacher Education — high preparation, high employment. These fields consistently convert study into work.</li>
+        <li><strong>Upper-left (Hidden employment strength):</strong> Fields with strong employment outcomes despite lower preparation scores — the curriculum-to-work pipeline could be tightened here.</li>
+        <li><strong>Lower-right (High prep, weaker employment):</strong> Courses that rate highly on preparation but struggle to convert into full-time roles — possible over-supply or structural barriers to employment.</li>
+        <li><strong>Lower-left (Lower alignment):</strong> Creative Arts, Psychology, Communications — lower on both axes. Graduates face the most challenging transitions.</li>
+      </ul>
+    </div>
+    <p class="insight">Fields at the top (Rehabilitation, Pharmacy, Medicine) show both high preparation <em>and</em> high employment — strong alignment. Fields like <em>Social work and Architecture</em> show amber gaps — graduates rate their courses highly but employment doesn't follow. Communications and Creative arts sit at the bottom on both measures.</p>
+  </article>
+
+  <div class="takeaway">
+    <h3>Key takeaway</h3>
+    <p>Australia's international-student system is geographically concentrated (Asia-dominant), structurally dominated by two sectors (Higher Education + VET), and <em>only partially aligned with labour-market outcomes</em>. Health, education and engineering fields show the strongest pipeline from study to employment. Creative, communications and humanities fields face a structural gap between graduate supply and full-time job availability. This misalignment is a policy issue — not merely an individual career-planning question.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h2>Degrees, Dreams <span>and Demand</span></h2>
+      <p><strong>Shubhangi Jha</strong> · FIT2179 Data Visualisation 2 · Monash University · June 2026</p>
+      <p><strong>AI acknowledgement:</strong> Generative AI was used for coding assistance, data wrangling support and language refinement. Final design decisions, data selection, derived metric construction and submission responsibility remain with the author.</p>
+    </div>
+    <div class="footer-meta">
+      <p><strong>Data sources:</strong> Department of Education international student data; ABS Overseas Arrivals and Departures; QILT Graduate Outcomes Survey 2024; Jobs and Skills Australia Skills Priority List; National Employment Review (NERO) occupation employment estimates.</p>
+      <p><strong>Map:</strong> Vega Datasets <code>world-110m.json</code> / Natural Earth basemap — <code>https://vega.github.io/vega-datasets/</code></p>
+      <p><strong>Fonts:</strong> Playfair Display &amp; DM Sans via Google Fonts (OFL licence).</p>
+      <p><strong>Limitation:</strong> This visualisation compares pathway, outcome and labour-demand signals at the field-of-study level. It does not track individual international students into specific occupations.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="visualisations.js"></script>
+<script>
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('.story-section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

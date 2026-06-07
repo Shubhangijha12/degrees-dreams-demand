@@ -1,0 +1,16 @@
+rank,id,country,latitude,longitude,region,continuing_students,new_students,students,new_student_share_pct
+1,156,China,35.8617,104.1954,East Asia,133765,14030,147795,9.5
+2,356,India,20.5937,78.9629,South Asia,94490,6499,100989,6.4
+3,524,Nepal,28.3949,84.124,South Asia,53784,2232,56016,4.0
+4,704,Vietnam,14.0583,108.2772,Southeast Asia,26688,1507,28195,5.3
+5,50,Bangladesh,23.685,90.3563,South Asia,22197,2933,25130,11.7
+6,360,Indonesia,-0.7893,113.9213,Southeast Asia,18817,1586,20403,7.8
+7,608,Philippines,12.8797,121.774,Southeast Asia,19113,955,20068,4.8
+8,170,Colombia,4.5709,-74.2973,Latin America,17506,283,17789,1.6
+9,144,Sri Lanka,7.8731,80.7718,South Asia,15024,946,15970,5.9
+10,586,Pakistan,30.3753,69.3451,South Asia,14919,887,15806,5.6
+11,76,Brazil,-14.235,-51.9253,Latin America,13259,771,14030,5.5
+12,764,Thailand,15.87,100.9925,Southeast Asia,12909,404,13313,3.0
+13,410,Republic of Korea (South),35.9078,127.7669,East Asia,9583,1488,11071,13.4
+14,458,Malaysia,4.2105,101.9758,Southeast Asia,9682,944,10626,8.9
+15,64,Bhutan,27.5142,90.4336,South Asia,8120,1145,9265,12.4

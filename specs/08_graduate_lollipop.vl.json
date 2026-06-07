@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 700,
+  "height": 380,
+  "data": { "url": "data/graduate_employment_top12.csv" },
+  "layer": [
+    {
+      "mark": { "type": "rule", "strokeWidth": 2, "color": "#b5cad4" },
+      "encoding": {
+        "y": {
+          "field": "short_name", "type": "nominal", "title": null,
+          "sort": { "field": "full_time_employment_2024_pct", "order": "descending" }
+        },
+        "x": { "field": "full_time_employment_2024_pct", "type": "quantitative", "scale": { "domain": [0, 112] } },
+        "x2": { "datum": 0 }
+      }
+    },
+    {
+      "mark": { "type": "circle", "size": 210, "color": "#1d7278" },
+      "encoding": {
+        "y": {
+          "field": "short_name", "type": "nominal",
+          "sort": { "field": "full_time_employment_2024_pct", "order": "descending" }
+        },
+        "x": {
+          "field": "full_time_employment_2024_pct", "type": "quantitative",
+          "title": "Full-time employment (%)",
+          "scale": { "domain": [0, 112] },
+          "axis": { "format": ".0f", "values": [0, 20, 40, 60, 80, 100] }
+        },
+        "tooltip": [
+          { "field": "study_area" },
+          { "field": "full_time_employment_2024_pct", "title": "Full-time employment %", "format": ".1f" },
+          { "field": "median_salary_2024_aud", "title": "Median salary", "format": "$," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 9, "fontSize": 11, "fontWeight": "500" },
+      "encoding": {
+        "y": {
+          "field": "short_name", "type": "nominal",
+          "sort": { "field": "full_time_employment_2024_pct", "order": "descending" }
+        },
+        "x": { "field": "full_time_employment_2024_pct", "type": "quantitative", "scale": { "domain": [0, 112] } },
+        "text": { "field": "full_time_employment_2024_pct", "type": "quantitative", "format": ".1f" },
+        "color": { "value": "#385c80" }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 12, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    }
+  }
+}

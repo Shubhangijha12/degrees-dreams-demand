@@ -1,0 +1,86 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "height": 310,
+  "data": {
+    "url": "data/source_new_continuing_long.csv"
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2
+  },
+  "encoding": {
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": {
+        "field": "rank",
+        "order": "descending"
+      },
+      "title": null
+    },
+    "x": {
+      "field": "students",
+      "type": "quantitative",
+      "title": "Students",
+      "axis": {
+        "format": "~s"
+      },
+      "stack": "zero"
+    },
+    "color": {
+      "field": "type",
+      "type": "nominal",
+      "title": "Student status",
+      "scale": {
+        "range": [
+          "#1d7278",
+          "#f2c27a"
+        ],
+        "domain": [
+          "Continuing",
+          "New"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "students",
+        "format": ","
+      }
+    ]
+  },
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 14,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b",
+      "gridColor": "#eadfce",
+      "domainColor": "#d7c6ad",
+      "tickColor": "#d7c6ad"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#06213b",
+      "titleColor": "#06213b"
+    },
+    "title": {
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#06213b"
+    }
+  }
+}

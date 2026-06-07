@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 700,
+  "height": 300,
+  "data": { "url": "data/graduate_dumbbell.csv" },
+  "layer": [
+    {
+      "mark": { "type": "rule", "strokeWidth": 3.5, "color": "#b0c8d4" },
+      "encoding": {
+        "y": {
+          "field": "short_name", "type": "nominal", "title": null,
+          "sort": { "field": "full_time_employment_2024_pct", "order": "descending" }
+        },
+        "x": {
+          "field": "full_time_employment_2024_pct", "type": "quantitative",
+          "title": "Employment rate (%)",
+          "scale": { "domain": [44, 100] }
+        },
+        "x2": { "field": "overall_employment_2024_pct" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["full_time_employment_2024_pct", "overall_employment_2024_pct"],
+          "as": ["measure", "value"]
+        },
+        {
+          "calculate": "datum.measure == 'full_time_employment_2024_pct' ? 'Full-time employment' : 'Overall employment'",
+          "as": "label"
+        }
+      ],
+      "mark": { "type": "circle", "size": 150, "opacity": 1 },
+      "encoding": {
+        "y": {
+          "field": "short_name", "type": "nominal",
+          "sort": { "field": "full_time_employment_2024_pct", "order": "descending" }
+        },
+        "x": { "field": "value", "type": "quantitative", "scale": { "domain": [44, 100] } },
+        "color": {
+          "field": "label", "type": "nominal",
+          "title": "Employment type",
+          "scale": {
+            "domain": ["Full-time employment","Overall employment"],
+            "range": ["#1d7278","#d99b54"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal" }
+        },
+        "tooltip": [
+          { "field": "short_name" },
+          { "field": "label", "title": "Type" },
+          { "field": "value", "title": "Rate %", "format": ".1f" }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 12, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    },
+    "legend": { "labelFontSize": 12, "titleFontSize": 12, "labelColor": "#06213b", "titleColor": "#06213b" }
+  }
+}

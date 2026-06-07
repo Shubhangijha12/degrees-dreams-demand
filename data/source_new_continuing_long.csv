@@ -1,0 +1,21 @@
+country,type,students,rank
+China,Continuing,133765,1
+China,New,14030,1
+India,Continuing,94490,2
+India,New,6499,2
+Nepal,Continuing,53784,3
+Nepal,New,2232,3
+Vietnam,Continuing,26688,4
+Vietnam,New,1507,4
+Bangladesh,Continuing,22197,5
+Bangladesh,New,2933,5
+Indonesia,Continuing,18817,6
+Indonesia,New,1586,6
+Philippines,Continuing,19113,7
+Philippines,New,955,7
+Colombia,Continuing,17506,8
+Colombia,New,283,8
+Sri Lanka,Continuing,15024,9
+Sri Lanka,New,946,9
+Pakistan,Continuing,14919,10
+Pakistan,New,887,10

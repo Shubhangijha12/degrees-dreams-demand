@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 850,
+  "height": 420,
+  "projection": {
+    "type": "equalEarth",
+    "center": [
+      55,
+      8
+    ],
+    "scale": 210,
+    "translate": [
+      425,
+      210
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "graticule": true
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#d7edf0",
+        "strokeWidth": 0.7
+      }
+    },
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#eee6d8",
+        "stroke": "white",
+        "strokeWidth": 0.7
+      }
+    },
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "id",
+          "from": {
+            "data": {
+              "url": "data/source_choropleth.csv"
+            },
+            "key": "id",
+            "fields": [
+              "country",
+              "students",
+              "region"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.7
+      },
+      "encoding": {
+        "color": {
+          "field": "students",
+          "type": "quantitative",
+          "title": "Students",
+          "scale": {
+            "scheme": "tealblues",
+            "domain": [
+              0,
+              150000
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "gradientLength": 210,
+            "format": "~s"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "students",
+            "type": "quantitative",
+            "format": ","
+          },
+          {
+            "field": "region"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "country": "India",
+            "llon": 70.0,
+            "llat": 16.0,
+            "clon": 79.0,
+            "clat": 20.6
+          },
+          {
+            "country": "Nepal",
+            "llon": 76.0,
+            "llat": 31.5,
+            "clon": 84.1,
+            "clat": 28.4
+          },
+          {
+            "country": "Vietnam",
+            "llon": 118.0,
+            "llat": 16.5,
+            "clon": 108.3,
+            "clat": 14.1
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 1.2,
+        "color": "#385c80",
+        "opacity": 0.7
+      },
+      "encoding": {
+        "longitude": {
+          "field": "llon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "llat",
+          "type": "quantitative"
+        },
+        "longitude2": {
+          "field": "clon"
+        },
+        "latitude2": {
+          "field": "clat"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "country": "India",
+            "clon": 79.0,
+            "clat": 20.6
+          },
+          {
+            "country": "Nepal",
+            "clon": 84.1,
+            "clat": 28.4
+          },
+          {
+            "country": "Vietnam",
+            "clon": 108.3,
+            "clat": 14.1
+          }
+        ]
+      },
+      "mark": {
+        "type": "point",
+        "size": 30,
+        "filled": true,
+        "color": "#385c80",
+        "opacity": 0.8
+      },
+      "encoding": {
+        "longitude": {
+          "field": "clon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "clat",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "country": "China",
+            "llon": 104.0,
+            "llat": 40.0
+          },
+          {
+            "country": "India",
+            "llon": 70.0,
+            "llat": 16.0
+          },
+          {
+            "country": "Nepal",
+            "llon": 76.0,
+            "llat": 31.5
+          },
+          {
+            "country": "Vietnam",
+            "llon": 118.0,
+            "llat": 16.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "fill": "#06213b",
+        "align": "left"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "llon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "llat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 14,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b",
+      "gridColor": "#eadfce",
+      "domainColor": "#d7c6ad",
+      "tickColor": "#d7c6ad"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#06213b",
+      "titleColor": "#06213b"
+    },
+    "title": {
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#06213b"
+    }
+  }
+}

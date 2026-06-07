@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 720,
+  "height": 290,
+  "data": { "url": "data/state_employment.csv" },
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusEnd": 5 },
+      "encoding": {
+        "y": { "field": "state", "type": "nominal", "sort": "-x", "title": null },
+        "x": {
+          "field": "employment_apr2026_estimate", "type": "quantitative",
+          "title": "Employment estimate (Apr 2026)",
+          "axis": { "format": "~s" },
+          "scale": { "domain": [0, 5200000] }
+        },
+        "color": {
+          "field": "state", "type": "nominal", "legend": null,
+          "scale": {
+            "domain": ["NSW","VIC","QLD","WA","SA","TAS","ACT","NT"],
+            "range": ["#1d7278","#2a8e95","#3a9ca3","#56b5bc","#7ac9ce","#9dd8dc","#c3ebe9","#daf3f2"]
+          }
+        },
+        "tooltip": [
+          { "field": "state" },
+          { "field": "employment_apr2026_estimate", "title": "Employed", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 8, "fontSize": 12, "fontWeight": "500" },
+      "encoding": {
+        "y": { "field": "state", "type": "nominal", "sort": "-x" },
+        "x": { "field": "employment_apr2026_estimate", "type": "quantitative" },
+        "text": {
+          "field": "employment_m", "type": "quantitative",
+          "format": ".2f"
+        },
+        "color": { "value": "#385c80" }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 13, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 680,
+  "height": 250,
+  "layer": [
+    {
+      "data": {
+        "url": "data/persistent_shortage_tiles.csv"
+      },
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 2,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "tile",
+          "type": "ordinal",
+          "title": "Each filled tile \u2248 5 percentage points of persistent shortages",
+          "sort": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "axis": {
+            "labels": false,
+            "ticks": false,
+            "titleFontSize": 11,
+            "domain": false
+          }
+        },
+        "y": {
+          "field": "major_group",
+          "type": "nominal",
+          "title": null,
+          "sort": [
+            "Technicians and Trades Workers",
+            "Professionals",
+            "Community and Personal Service Workers",
+            "Machinery Operators and Drivers",
+            "Managers"
+          ]
+        },
+        "color": {
+          "field": "filled",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Yes",
+              "No"
+            ],
+            "range": [
+              "#1d7278",
+              "#e2ecee"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "major_group",
+            "title": "Occupation group"
+          },
+          {
+            "field": "share",
+            "title": "Share of persistent shortages %"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/persistent_shortage_tiles.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.tile == '20'"
+        },
+        {
+          "calculate": "datum.share + '%'",
+          "as": "share_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11,
+        "fontWeight": "700"
+      },
+      "encoding": {
+        "x": {
+          "field": "tile",
+          "type": "ordinal",
+          "sort": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ]
+        },
+        "y": {
+          "field": "major_group",
+          "type": "nominal",
+          "sort": [
+            "Technicians and Trades Workers",
+            "Professionals",
+            "Community and Personal Service Workers",
+            "Machinery Operators and Drivers",
+            "Managers"
+          ]
+        },
+        "text": {
+          "field": "share_label",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#06213b"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 11,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 320,
+  "height": 320,
+  "data": { "url": "data/sector_share_2026.csv" },
+  "encoding": {
+    "theta": { "field": "share_pct", "type": "quantitative", "stack": true },
+    "color": {
+      "field": "sector", "type": "nominal", "title": "Sector (2026 share)",
+      "scale": {
+        "domain": ["Higher Education","VET","ELICOS","Non-award","Schools"],
+        "range": ["#1d7278","#d99b54","#5fb3b8","#9ecfd2","#e6c87a"]
+      },
+      "sort": ["Higher Education","VET","ELICOS","Non-award","Schools"],
+      "legend": { "orient": "right", "labelFontSize": 11 }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "arc", "innerRadius": 65, "outerRadius": 138 },
+      "encoding": {
+        "tooltip": [
+          { "field": "sector" },
+          { "field": "share_pct", "title": "Share %", "format": ".1f" },
+          { "field": "ytd_feb_enrolments", "title": "Enrolments", "format": "," }
+        ]
+      }
+    },
+    {
+      "transform": [{ "filter": "datum.share_pct > 4" }],
+      "mark": {
+        "type": "text",
+        "radius": 105,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "white"
+      },
+      "encoding": {
+        "text": { "field": "share_pct", "type": "quantitative", "format": ".1f" }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "legend": { "labelFontSize": 11, "titleFontSize": 12, "labelColor": "#06213b", "titleColor": "#06213b" }
+  }
+}

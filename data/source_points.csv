@@ -1,0 +1,26 @@
+rank,country,latitude,longitude,students,region
+1,China,35.8617,104.1954,147795,East Asia
+2,India,20.5937,78.9629,100989,South Asia
+3,Nepal,28.3949,84.124,56016,South Asia
+4,Vietnam,14.0583,108.2772,28195,Southeast Asia
+5,Bangladesh,23.685,90.3563,25130,South Asia
+6,Indonesia,-0.7893,113.9213,20403,Southeast Asia
+7,Philippines,12.8797,121.774,20068,Southeast Asia
+8,Colombia,4.5709,-74.2973,17789,Latin America
+9,Sri Lanka,7.8731,80.7718,15970,South Asia
+10,Pakistan,30.3753,69.3451,15806,South Asia
+11,Brazil,-14.235,-51.9253,14030,Latin America
+12,Thailand,15.87,100.9925,13313,Southeast Asia
+13,Republic of Korea (South),35.9078,127.7669,11071,East Asia
+14,Malaysia,4.2105,101.9758,10626,Southeast Asia
+15,Bhutan,27.5142,90.4336,9265,South Asia
+16,Taiwan,23.6978,120.9605,9165,East Asia
+17,Hong Kong SAR,22.3193,114.1694,9084,East Asia
+18,Kenya,-0.0236,37.9062,7629,Africa
+19,Japan,36.2048,138.2529,7120,East Asia
+20,Singapore,1.3521,103.8198,5705,Southeast Asia
+21,United States of America,37.0902,-95.7129,5378,North America
+22,Mongolia,46.8625,103.8467,4372,East Asia
+23,Cambodia,12.5657,104.991,3960,Southeast Asia
+24,Chile,-35.6751,-71.543,3590,Latin America
+25,Canada,56.1304,-106.3468,3349,North America

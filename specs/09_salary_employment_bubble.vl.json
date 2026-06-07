@@ -1,0 +1,203 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 700,
+  "height": 380,
+  "data": {
+    "url": "data/graduate_outcomes.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.study_area != 'Total' && datum.study_area != 'Standard deviation'"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.82,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "full_time_employment_2024_pct",
+          "type": "quantitative",
+          "title": "Full-time employment (%)",
+          "scale": {
+            "domain": [
+              40,
+              102
+            ]
+          }
+        },
+        "y": {
+          "field": "median_salary_2024_aud",
+          "type": "quantitative",
+          "title": "Median salary (AUD)",
+          "axis": {
+            "format": "$~s"
+          },
+          "scale": {
+            "domain": [
+              55000,
+              112000
+            ]
+          }
+        },
+        "size": {
+          "field": "skills_not_fully_used_ft_2024_pct",
+          "type": "quantitative",
+          "title": "Skills under-used (%)",
+          "scale": {
+            "range": [
+              60,
+              900
+            ]
+          },
+          "legend": {
+            "orient": "bottom-right",
+            "values": [
+              10,
+              25,
+              40,
+              50
+            ]
+          }
+        },
+        "color": {
+          "field": "course_prepared_well_ft_2024_pct",
+          "type": "quantitative",
+          "title": "Course prepared well (%)",
+          "scale": {
+            "scheme": "tealblues",
+            "domain": [
+              55,
+              95
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "gradientLength": 130
+          }
+        },
+        "tooltip": [
+          {
+            "field": "study_area"
+          },
+          {
+            "field": "full_time_employment_2024_pct",
+            "title": "Full-time %",
+            "format": ".1f"
+          },
+          {
+            "field": "median_salary_2024_aud",
+            "title": "Median salary",
+            "format": "$,"
+          },
+          {
+            "field": "skills_not_fully_used_ft_2024_pct",
+            "title": "Skills under-used %",
+            "format": ".1f"
+          },
+          {
+            "field": "course_prepared_well_ft_2024_pct",
+            "title": "Prepared well %",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "lx": 97,
+            "ly": 75500,
+            "t": "Rehabilitation",
+            "a": "left"
+          },
+          {
+            "lx": 87,
+            "ly": 62500,
+            "t": "Pharmacy",
+            "a": "right"
+          },
+          {
+            "lx": 88,
+            "ly": 89500,
+            "t": "Medicine",
+            "a": "right"
+          },
+          {
+            "lx": 86,
+            "ly": 106500,
+            "t": "Dentistry",
+            "a": "left"
+          },
+          {
+            "lx": 47,
+            "ly": 65500,
+            "t": "Creative arts",
+            "a": "center"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontWeight": "600",
+        "fontSize": 10.5,
+        "fill": "#06213b"
+      },
+      "encoding": {
+        "x": {
+          "field": "lx",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              40,
+              102
+            ]
+          }
+        },
+        "y": {
+          "field": "ly",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              55000,
+              112000
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        },
+        "align": {
+          "field": "a"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b",
+      "gridColor": "#eadfce",
+      "domainColor": "#d7c6ad",
+      "tickColor": "#d7c6ad"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "labelColor": "#06213b",
+      "titleColor": "#06213b"
+    }
+  }
+}

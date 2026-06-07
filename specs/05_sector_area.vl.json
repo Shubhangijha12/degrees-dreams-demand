@@ -1,0 +1,48 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 720,
+  "height": 310,
+  "data": { "url": "data/sector_trend.csv" },
+  "mark": { "type": "area", "interpolate": "monotone", "opacity": 0.9 },
+  "encoding": {
+    "x": {
+      "field": "year", "type": "ordinal", "title": "Year",
+      "axis": { "labelAngle": -40, "labelFontSize": 11 }
+    },
+    "y": {
+      "field": "ytd_feb_enrolments", "type": "quantitative",
+      "title": "YTD February enrolments",
+      "axis": { "format": "~s" },
+      "stack": "zero"
+    },
+    "color": {
+      "field": "sector", "type": "nominal", "title": "Sector",
+      "scale": {
+        "domain": ["Higher Education","VET","ELICOS","Non-award","Schools"],
+        "range": ["#1d7278","#d99b54","#5fb3b8","#9ecfd2","#e6c87a"]
+      },
+      "sort": ["Higher Education","VET","ELICOS","Non-award","Schools"],
+      "legend": { "orient": "right" }
+    },
+    "order": {
+      "field": "sector", "type": "nominal",
+      "sort": ["Higher Education","VET","ELICOS","Non-award","Schools"]
+    },
+    "tooltip": [
+      { "field": "sector" },
+      { "field": "year" },
+      { "field": "ytd_feb_enrolments", "title": "Enrolments", "format": "," }
+    ]
+  },
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 12, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    },
+    "legend": { "labelFontSize": 12, "titleFontSize": 13, "labelColor": "#06213b", "titleColor": "#06213b" }
+  }
+}

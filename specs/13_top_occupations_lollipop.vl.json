@@ -1,0 +1,60 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 700,
+  "height": 390,
+  "data": { "url": "data/top_occupations.csv" },
+  "layer": [
+    {
+      "mark": { "type": "rule", "strokeWidth": 2, "color": "#9db8cf" },
+      "encoding": {
+        "y": {
+          "field": "occupation", "type": "nominal", "title": null,
+          "sort": { "field": "employment_apr2026_estimate", "order": "descending" }
+        },
+        "x": { "field": "employment_apr2026_estimate", "type": "quantitative", "scale": { "domain": [0, 650000] } },
+        "x2": { "datum": 0 }
+      }
+    },
+    {
+      "mark": { "type": "circle", "size": 180, "color": "#35658d" },
+      "encoding": {
+        "y": {
+          "field": "occupation", "type": "nominal",
+          "sort": { "field": "employment_apr2026_estimate", "order": "descending" }
+        },
+        "x": {
+          "field": "employment_apr2026_estimate", "type": "quantitative",
+          "title": "Employment estimate (Apr 2026)",
+          "scale": { "domain": [0, 650000] },
+          "axis": { "format": "~s" }
+        },
+        "tooltip": [
+          { "field": "occupation" },
+          { "field": "employment_apr2026_estimate", "title": "Employed", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 9, "fontSize": 10.5, "fontWeight": "500" },
+      "encoding": {
+        "y": {
+          "field": "occupation", "type": "nominal",
+          "sort": { "field": "employment_apr2026_estimate", "order": "descending" }
+        },
+        "x": { "field": "employment_apr2026_estimate", "type": "quantitative", "scale": { "domain": [0, 650000] } },
+        "text": { "field": "employment_apr2026_estimate", "type": "quantitative", "format": "~s" },
+        "color": { "value": "#385c80" }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 12, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    }
+  }
+}

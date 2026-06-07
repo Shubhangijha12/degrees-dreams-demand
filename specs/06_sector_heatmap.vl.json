@@ -1,0 +1,116 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 720,
+  "height": 250,
+  "data": {
+    "url": "data/sector_index_2021.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.sector == 'Higher Education' ? 'Higher Ed.' : datum.sector",
+      "as": "sector_short"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Year",
+          "axis": {
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "sector_short",
+          "type": "nominal",
+          "title": null
+        },
+        "color": {
+          "field": "index_2021_100",
+          "type": "quantitative",
+          "title": "Index (2021 = 100)",
+          "scale": {
+            "scheme": "tealblues",
+            "domain": [
+              50,
+              350
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "gradientLength": 160
+          }
+        },
+        "tooltip": [
+          {
+            "field": "sector"
+          },
+          {
+            "field": "year"
+          },
+          {
+            "field": "index_2021_100",
+            "title": "Index (2021=100)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "sector_short",
+          "type": "nominal"
+        },
+        "text": {
+          "field": "index_2021_100",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.index_2021_100 > 140",
+            "value": "white"
+          },
+          "value": "#06213b"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b",
+      "gridColor": "#eadfce",
+      "domainColor": "#d7c6ad",
+      "tickColor": "#d7c6ad"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#06213b",
+      "titleColor": "#06213b"
+    }
+  }
+}

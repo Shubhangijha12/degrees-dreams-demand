@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 720,
+  "height": 280,
+  "data": { "url": "data/shortage_trend.csv" },
+  "layer": [
+    {
+      "mark": { "type": "area", "opacity": 0.22, "color": "#1d7278" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal", "title": "Year" },
+        "y": {
+          "field": "occupations_in_shortage_pct", "type": "quantitative",
+          "title": "Occupations in shortage (%)",
+          "scale": { "domain": [15, 40] }
+        },
+        "y2": { "datum": 15 }
+      }
+    },
+    {
+      "mark": { "type": "line", "strokeWidth": 3, "color": "#1d7278", "point": { "filled": true, "size": 90, "color": "#1d7278" } },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": {
+          "field": "occupations_in_shortage_pct", "type": "quantitative",
+          "scale": { "domain": [15, 40] }
+        },
+        "tooltip": [
+          { "field": "year" },
+          { "field": "occupations_in_shortage_pct", "title": "Occupations in shortage %", "format": ".1f" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "dy": -14, "fontSize": 12, "fontWeight": "bold", "color": "#1d7278" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": {
+          "field": "occupations_in_shortage_pct", "type": "quantitative",
+          "scale": { "domain": [15, 40] }
+        },
+        "text": { "field": "occupations_in_shortage_pct", "type": "quantitative", "format": ".1f" }
+      }
+    }
+  ],
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": { "stroke": null },
+    "axis": {
+      "labelFontSize": 12, "titleFontSize": 13,
+      "labelColor": "#163a5c", "titleColor": "#06213b",
+      "gridColor": "#eadfce", "domainColor": "#d7c6ad", "tickColor": "#d7c6ad"
+    }
+  }
+}

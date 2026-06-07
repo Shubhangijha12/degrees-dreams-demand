@@ -1,0 +1,97 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 680,
+  "height": 270,
+  "data": {
+    "url": "data/arrivals_long.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.category == 'Total arrivals' || datum.category == 'Short-term visitor arrivals'"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 75
+    },
+    "strokeWidth": 2.8
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": "March year",
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "number",
+      "type": "quantitative",
+      "title": "Number of arrivals",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "category",
+      "type": "nominal",
+      "title": "Arrival category",
+      "scale": {
+        "domain": [
+          "Total arrivals",
+          "Short-term visitor arrivals"
+        ],
+        "range": [
+          "#1d7278",
+          "#d99b54"
+        ]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal",
+        "titleOrient": "left",
+        "offset": 5,
+        "labelFontSize": 12,
+        "titleFontSize": 12
+      }
+    },
+    "tooltip": [
+      {
+        "field": "category"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "number",
+        "title": "Arrivals",
+        "format": ","
+      }
+    ]
+  },
+  "config": {
+    "font": "DM Sans, system-ui, sans-serif",
+    "background": "#ffffff",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#163a5c",
+      "titleColor": "#06213b",
+      "gridColor": "#eadfce",
+      "domainColor": "#d7c6ad",
+      "tickColor": "#d7c6ad"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#06213b",
+      "titleColor": "#06213b"
+    }
+  }
+}

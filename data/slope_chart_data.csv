@@ -1,0 +1,22 @@
+study_area,short_name,prep_rank,emp_rank,rank_change,quadrant,prep_pct,emp_pct
+Pharmacy,Pharmacy,1,2,-1,Strong alignment,92.9,91.4
+Rehabilitation,Rehabilitation,2,1,1,Strong alignment,91.9,94.9
+Medicine,Medicine,3,3,0,Strong alignment,85.9,90.4
+Dentistry,Dentistry,4,5,-1,Strong alignment,85.1,85.6
+Nursing,Nursing,5,7,-2,Strong alignment,85.0,85.5
+Veterinary science,Vet. science,6,8,-2,Strong alignment,85.0,84.7
+Social work,Social work,7,12,-5,Strong alignment,83.3,77.3
+Teacher education,Teacher ed.,8,4,4,Strong alignment,78.6,86.8
+Engineering,Engineering,9,6,3,Strong alignment,76.8,85.5
+Law and paralegal studies,Law,10,9,1,Strong alignment,76.7,79.3
+Health services and support,Health services,11,13,-2,Strong alignment,75.7,75.4
+Tourism hospitality,Tourism/hosp.,12,14,-2,High prep / weak jobs,75.6,69.8
+Business and management,Business,13,10,3,Hidden strength,74.9,78.5
+Architecture and built environment,Architecture,14,17,-3,Lower alignment,74.2,66.6
+Agriculture and environmental studies,Agriculture,15,11,4,Hidden strength,71.0,77.8
+Computing and information systems,Computing & IT,16,15,1,Lower alignment,70.3,67.8
+Communications,Communications,17,20,-3,Lower alignment,67.1,58.3
+Science and mathematics,Science & maths,18,19,-1,Lower alignment,67.0,63.6
+Humanities culture social sciences,Humanities,19,16,3,Lower alignment,65.6,66.7
+Psychology,Psychology,20,18,2,Lower alignment,64.1,65.5
+Creative arts,Creative arts,21,21,0,Lower alignment,59.9,48.4
